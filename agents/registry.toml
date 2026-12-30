@@ -1,0 +1,194 @@
+# Uniform Sueca Agent Registry
+# Every external solver lives completely isolated under agents/<name>/
+# and speaks the SUECA-P1 line protocol over persistent stdin/stdout.
+#
+# Built-in native Rust agents (no entry needed here):
+#   - random
+#   - heuristic
+#   - human
+
+[agents."freesueca:mc"]
+command = "agents/freesueca/bin/freesueca"
+args = []
+description = "FreeSueca Monte Carlo (250 samples)"
+status = "ready"
+
+[agents."kitsune:pimc"]
+command = "target/release/sueca-pimc"
+args = ["kitsune"]
+description = "Sueca Engine PIMC with MCTS"
+status = "ready"
+
+[agents."suecann:pimc"]
+command = "target/release/sueca-pimc"
+args = ["suecann"]
+description = "SuecaNN PIMC with alpha-beta search"
+status = "ready"
+
+[agents."gaips:rule"]
+command = "mono"
+args = ["gaips-agent", "rule"]
+workdir = "agents/gaips/bin"
+description = "GAIPS/sueca-solver RuleBasedPlayer (C# .NET)"
+status = "ready"
+
+[agents."gaips:trick"]
+command = "mono"
+args = ["gaips-agent", "trick"]
+workdir = "agents/gaips/bin"
+description = "GAIPS/sueca-solver TrickPlayer (PIMC 1-trick lookahead, C#)"
+status = "ready"
+move_timeout_ms = 30000
+
+[agents."gaips:hybrid"]
+command = "mono"
+args = ["gaips-agent", "hybrid"]
+workdir = "agents/gaips/bin"
+description = "GAIPS/sueca-solver HybridPlayer (PIMC + Hybrid Search, C#)"
+status = "ready"
+move_timeout_ms = 30000
+
+[agents."gaips:smart"]
+command = "mono"
+args = ["gaips-agent", "smart"]
+workdir = "agents/gaips/bin"
+description = "GAIPS/sueca-solver SmartPlayer (PIMC + deep Min-Max, C#)"
+status = "ready"
+move_timeout_ms = 30000
+
+[agents."gaips:rbo"]
+command = "mono"
+args = ["gaips-agent", "rbo"]
+workdir = "agents/gaips/bin"
+description = "GAIPS/sueca-solver RBOPlayer (PIMC w/ Rule-Based Opponents, C#)"
+status = "ready"
+move_timeout_ms = 30000
+
+[agents."gaips:timelimited"]
+command = "mono"
+args = ["gaips-agent", "timelimited"]
+workdir = "agents/gaips/bin"
+description = "GAIPS/sueca-solver TimeLimitedPlayer (2s/move CSP loop; slow/unstable)"
+status = "slow"
+move_timeout_ms = 60000
+
+[agents."gse:greedy"]
+command = "python3"
+args = ["adapter/adapter.py", "greedy"]
+workdir = "agents/game-of-sueca-engine"
+description = "Game-of-Sueca-Engine GreedyPlayer (Python)"
+status = "ready"
+
+[agents."gse:maxpoints"]
+command = "python3"
+args = ["adapter/adapter.py", "maxpointswon"]
+workdir = "agents/game-of-sueca-engine"
+description = "Game-of-Sueca-Engine MaximizePointsPlayer (Python)"
+status = "ready"
+
+[agents."gse:maxrounds"]
+command = "python3"
+args = ["adapter/adapter.py", "maxroundswon"]
+workdir = "agents/game-of-sueca-engine"
+description = "Game-of-Sueca-Engine MaximizeRoundsWonPlayer (Python)"
+status = "ready"
+
+[agents."gse:cooperative"]
+command = "python3"
+args = ["adapter/adapter.py", "cooperative"]
+workdir = "agents/game-of-sueca-engine"
+description = "Game-of-Sueca-Engine CooperativePlayer w/ belief matrix (Python)"
+status = "ready"
+
+[agents."gse:predictor"]
+command = "python3"
+args = ["adapter/adapter.py", "predictor"]
+workdir = "agents/game-of-sueca-engine"
+description = "Game-of-Sueca-Engine PredictorPlayer (fair belief-sampled adaptation, Python)"
+status = "ready"
+move_timeout_ms = 30000
+
+[agents."relesu:heuristic"]
+command = "python3"
+args = ["adapter/adapter.py", "heuristic"]
+workdir = "agents/relesu"
+description = "alxmra/relesu BasicHeuristicAgent (Python)"
+status = "ready"
+
+[agents."mcts:ismcts-fast"]
+command = "node"
+args = ["adapter/adapter.js", "ismcts-fast"]
+workdir = "agents/pedrorfernandes-mcts"
+description = "pedrorfernandes/mcts ISMCTS (200 iters, Node.js)"
+status = "ready"
+move_timeout_ms = 30000
+
+[agents."mcts:ismcts"]
+command = "node"
+args = ["adapter/adapter.js", "ismcts"]
+workdir = "agents/pedrorfernandes-mcts"
+description = "pedrorfernandes/mcts ISMCTS (600 iters, Node.js)"
+status = "ready"
+move_timeout_ms = 30000
+
+[agents."mcts:ismcts-scores"]
+command = "node"
+args = ["adapter/adapter.js", "ismcts-scores"]
+workdir = "agents/pedrorfernandes-mcts"
+description = "pedrorfernandes/mcts ISMCTS + scores-difference reward (600 iters, Node.js)"
+status = "ready"
+move_timeout_ms = 30000
+
+[agents."mcts:ismcts-nast"]
+command = "node"
+args = ["adapter/adapter.js", "ismcts-nast"]
+workdir = "agents/pedrorfernandes-mcts"
+description = "pedrorfernandes/mcts ISMCTS + NAST + scores-difference (600 iters, Node.js)"
+status = "ready"
+move_timeout_ms = 30000
+
+[agents."mcts:duct"]
+command = "node"
+args = ["adapter/adapter.js", "duct"]
+workdir = "agents/pedrorfernandes-mcts"
+description = "pedrorfernandes/mcts Determinized-UCT / PIMC-UCT (20x40, Node.js)"
+status = "ready"
+move_timeout_ms = 30000
+
+[agents."destrunfai"]
+command = "target/release/destrunfai"
+args = []
+description = "DestrunfAI with SuecaNet and sampled double-dummy search"
+status = "ready"
+move_timeout_ms = 30000
+
+[agents."destrunfai:human"]
+command = "target/release/destrunfai-human"
+args = []
+description = "DestrunfAI Human (mixed-population training and adaptive belief sampling)"
+status = "ready"
+move_timeout_ms = 30000
+
+[agents."human-proxy:lowest"]
+command = "python3"
+args = ["agents/destrunfai/train/proxy_agent.py", "lowest"]
+description = "Deterministic lowest legal card benchmark"
+status = "benchmark"
+
+[agents."human-proxy:patient"]
+command = "python3"
+args = ["agents/destrunfai/train/proxy_agent.py", "patient"]
+description = "Conservative partnership benchmark policy"
+status = "benchmark"
+
+[agents."human-proxy:aggressive"]
+command = "python3"
+args = ["agents/destrunfai/train/proxy_agent.py", "aggressive"]
+description = "Aggressive trump and honor-card benchmark policy"
+status = "benchmark"
+
+[agents."human-proxy:noisy"]
+command = "python3"
+args = ["agents/destrunfai/train/proxy_agent.py", "noisy"]
+description = "Noisy partnership benchmark policy"
+status = "benchmark"

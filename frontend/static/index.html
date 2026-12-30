@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DestrunfAI</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./possibilities.js" defer></script>
+  <script src="./game.js" defer></script>
+  <script src="./advisor.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <img class="logo" src="./logo.png" alt="DestrunfAI">
+    <a class="outline-button" id="mode" href="/advisor">Live hand advisor</a>
+    <button class="outline-button" id="new-game">New match</button>
+  </header>
+  <main class="layout">
+    <section class="game-area" aria-label="Sueca table">
+      <div class="scoreboard" aria-label="Score" aria-live="polite">
+        <div class="score-team">
+          <span class="team-label">Your team</span>
+          <div class="score-value"><strong id="points-0">0</strong><span>points</span></div>
+          <span class="match-score"><b id="match-0">0</b> / 4 match points</span>
+        </div>
+        <div class="score-middle">
+          <span>Hand <b id="hand-number">1</b></span>
+          <span id="trick-number">Trick 1 of 10</span>
+          <div class="score-track" aria-hidden="true"><div id="score-fill"></div><div id="score-opponent"></div></div>
+        </div>
+        <div class="score-team opposing">
+          <span class="team-label">Opponents</span>
+          <div class="score-value"><strong id="points-1">0</strong><span>points</span></div>
+          <span class="match-score"><b id="match-1">0</b> / 4 match points</span>
+        </div>
+      </div>
+      <div class="table-shell">
+        <div class="felt">
+          <div class="trump-box">
+            <span>Trump</span>
+            <div id="trump-card" class="trump-placeholder"></div>
+            <small id="trump-owner"></small>
+          </div>
+          <div class="seat seat-north" id="seat-2">
+            <strong id="name-2">Partner</strong>
+            <small><span id="count-2">0</span> cards</small>
+            <div class="card-stack" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+          <div class="seat seat-west" id="seat-1">
+            <strong id="name-1">Left opponent</strong>
+            <small><span id="count-1">0</span> cards</small>
+            <div class="card-stack" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+          <div class="seat seat-east" id="seat-3">
+            <strong id="name-3">Right opponent</strong>
+            <small><span id="count-3">0</span> cards</small>
+            <div class="card-stack" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+          <div class="trick-area" id="trick-area" aria-label="Current trick">
+            <div class="played played-0" id="played-0"></div>
+            <div class="played played-1" id="played-1"></div>
+            <div class="played played-2" id="played-2"></div>
+            <div class="played played-3" id="played-3"></div>
+          </div>
+          <div class="seat seat-south" id="seat-0">
+            <strong>You</strong>
+            <small><span id="count-0">0</span> cards</small>
+          </div>
+          <div class="turn-banner" id="turn-banner" role="status" aria-live="polite">Choose your agents to start.</div>
+        </div>
+        <section id="possibilities" aria-label="Possible cards" hidden>
+          <button type="button" aria-haspopup="dialog"><span>Left</span><span></span></button>
+          <button type="button" aria-haspopup="dialog"><span>Partner</span><span></span></button>
+          <button type="button" aria-haspopup="dialog"><span>Right</span><span></span></button>
+        </section>
+        <div class="hand-area">
+          <div id="advisor-entry" hidden>
+            <div class="hand-heading"><h2 id="status" aria-live="polite"></h2><button class="outline-button" id="undo" hidden>Undo last play</button></div>
+            <div id="picker"></div>
+            <p class="error" id="advisor-error" role="alert"></p>
+          </div>
+          <div class="hand-heading"><h2>Your hand</h2><span id="hand-count">0 cards</span></div>
+          <div id="hand" class="hand" aria-label="Cards in your hand"><p class="empty-hand">Start a match to play.</p></div>
+          <button id="continue" class="primary-button continue-button" hidden>Continue</button>
+        </div>
+      </div>
+    </section>
+    <aside class="sidebar">
+      <section class="panel setup-panel">
+        <h2>Setup</h2>
+        <form id="setup">
+          <label for="partner">Partner</label>
+          <select id="partner" name="partner" required></select>
+          <label for="opponent-1">Left opponent</label>
+          <select id="opponent-1" required></select>
+          <label for="opponent-2">Right opponent</label>
+          <select id="opponent-2" required></select>
+          <label for="budget">Search time</label>
+          <select id="budget">
+            <option value="30">30 ms</option>
+            <option value="90" selected>90 ms</option>
+            <option value="200">200 ms</option>
+          </select>
+          <button class="primary-button" id="start" type="submit">Start match</button>
+          <p class="error" id="error" role="alert" hidden></p>
+        </form>
+      </section>
+      <section class="panel setup-panel" id="advisor-panel" hidden>
+        <h2>Live hand advisor</h2>
+        <form id="advisor-setup">
+          <label for="trump">Exposed trump</label><select id="trump"></select>
+          <label for="owner">Held by</label><select id="owner"></select>
+          <label for="leader">First to play</label><select id="leader"><option value="">After the trump owner</option></select>
+          <button type="submit" class="primary-button" id="advisor-start">Start hand</button>
+        </form>
+      </section>
+      <section class="panel history-panel">
+        <div class="panel-heading"><h2>Tricks</h2><span id="history-count">0 / 10</span></div>
+        <div id="history" class="history-list"></div>
+      </section>
+    </aside>
+  </main>
+  <dialog id="card-details" aria-labelledby="details-title">
+    <form method="dialog">
+      <h2 id="details-title"></h2>
+      <button aria-label="Close" autofocus>×</button>
+    </form>
+    <div id="card-groups"></div>
+    <p>Chance of holding each card if all deals consistent with the plays are equally likely.</p>
+  </dialog>
+</body>
+</html>

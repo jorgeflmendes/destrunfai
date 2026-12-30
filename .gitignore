@@ -1,0 +1,20 @@
+# Rust build artifacts
+/target/
+/frontend/bridge/target/
+
+# Python development artifacts
+__pycache__/
+*.py[cod]
+.venv/
+
+# Isolated upstream clones and compiled external agent artifacts
+# (Reproducible via scripts/setup-agents.sh)
+agents/*/upstream/
+agents/*/bin/
+agents/*/node_modules/
+agents/destrunfai/data/
+agents/destrunfai/train/*.pt
+!agents/destrunfai/train/destrunfai_default.pt
+!agents/destrunfai/train/destrunfai_human.pt
+agents/relesu/*.log
+*.log

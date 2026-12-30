@@ -1,0 +1,13 @@
+[package]
+name = "sueca-pimc"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+sueca-core = { path = "../../crates/sueca-core" }
+sueca = { path = "../kitsune/upstream" }
+sueca_solver = { path = "../suecann/upstream/code/src/sueca_solver" }
+rayon = "1"

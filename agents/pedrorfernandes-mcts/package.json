@@ -1,0 +1,9 @@
+{
+  "name": "pedrorfernandes-mcts-adapter",
+  "private": true,
+  "dependencies": {
+    "js-combinatorics": "^0.5.4",
+    "lodash": "^4.17.21",
+    "seedrandom": "^3.0.5"
+  }
+}

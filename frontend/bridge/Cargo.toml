@@ -1,0 +1,11 @@
+[package]
+name = "sueca-web-bridge"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
+
+[dependencies]
+sueca-core = { path = "../../crates/sueca-core" }
+sueca-protocol = { path = "../../crates/sueca-protocol" }
+sueca-arena = { path = "../../crates/sueca-arena" }

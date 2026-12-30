@@ -1,0 +1,9 @@
+[package]
+name = "sueca-arena"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sueca-core = { path = "../sueca-core" }
+sueca-protocol = { path = "../sueca-protocol" }
