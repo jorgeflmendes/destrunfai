@@ -2,7 +2,35 @@
   <img src="agents/destrunfai/logo.png" alt="DestrunfAI" width="420">
 </p>
 
-# DestrunfAI & Sueca Arena
+<h1 align="center">DestrunfAI &amp; Sueca Arena</h1>
+
+<p align="center">
+  <strong>A Rust engine, WebAssembly advisor, and benchmark arena for Portuguese Sueca.</strong>
+</p>
+
+<p align="center">
+  Neural-guided PUCT-ISMCTS, Bayesian hidden-hand inference, and exact Î±Î¼/PVS endgame search â€” ranked #1 Elo across 24 agents in 55,200 games.
+</p>
+
+<p align="center">
+  <a href="https://github.com/jorgeflmendes/destrunfai/actions/workflows/ci.yml"><img src="https://github.com/jorgeflmendes/destrunfai/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-B45309" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/Rust-2021-20201D" alt="Rust 2021">
+  <img src="https://img.shields.io/badge/WebAssembly-live%20advisor-20201D" alt="WebAssembly live advisor">
+</p>
+
+<p align="center">
+  <a href="https://jorgeflmendes.github.io/destrunfai/">Open the live advisor</a>
+</p>
+
+<p align="center">
+  <a href="#tournament-standings">Standings</a> Â·
+  <a href="#quick-start">Quick start</a> Â·
+  <a href="#engine">Engine</a> Â·
+  <a href="#benchmarks">Benchmarks</a> Â·
+  <a href="#sueca-arena">Sueca Arena</a> Â·
+  <a href="#tests">Tests</a>
+</p>
 
 DestrunfAI is a Rust engine for Portuguese Sueca. Play against it in the [simulator](#web-interface), open the [live advisor](https://jorgeflmendes.github.io/destrunfai/) or run a [tournament](#benchmarks) with Sueca Arena.
 
@@ -75,7 +103,7 @@ Open <http://127.0.0.1:8765> to play against agents or select **Live hand adviso
 | Neural inference | SuecaNet residual MLP with a 416-feature input and policy, value, and card-ownership heads |
 | Hidden-hand inference | Bayesian importance sampling with neural card-ownership predictions |
 | Early-game search | Neural-guided PUCT-ISMCTS |
-| Late-game search | Adaptive αμ search over possible hidden hands |
+| Late-game search | Adaptive Î±Î¼ search over possible hidden hands |
 | Double-dummy solver | Principal variation search with a Zobrist transposition table |
 | Training | Multithreaded expert-iteration self-play and a PyTorch trainer with binary weight export |
 
@@ -114,12 +142,12 @@ The arena includes both DestrunfAI models, `heuristic`, `random` and interactive
 
 | Family | Authors | Agent IDs | Runtime |
 | --- | --- | --- | --- |
-| Sueca Engine | [Simão Martins](https://github.com/KitsuneX7/Sueca-engine) | `kitsune:pimc` | Rust |
+| Sueca Engine | [SimÃ£o Martins](https://github.com/KitsuneX7/Sueca-engine) | `kitsune:pimc` | Rust |
 | SuecaNN | [Andre Cardoso](https://github.com/Mycsina/suecann) | `suecann:pimc` | Rust |
 | FreeSueca | [David Lopes](https://github.com/dlopes0/freesueca) | `freesueca:mc` | C++20 |
 | GAIPS | [Filipa Correia](https://github.com/GAIPS/sueca-solver) ([GAIPS, INESC-ID](https://gaips.inesc-id.pt), IST) | `gaips:rule`, `gaips:trick`, `gaips:smart`, `gaips:rbo`, `gaips:hybrid`, `gaips:timelimited` | C# / Mono |
 | MCTS | [Pedro Fernandes](https://github.com/pedrorfernandes/mcts) ([FEUP](https://hdl.handle.net/10216/85713)) | `mcts:ismcts`, `mcts:ismcts-fast`, `mcts:ismcts-scores`, `mcts:ismcts-nast`, `mcts:duct` | Node.js |
-| Game of Sueca Engine | [Frederico Silva, Pedro Mateus, Guilherme Leitão](https://github.com/GuilhermeLeitao2002/Game-of-Sueca-Engine) (IST) | `gse:greedy`, `gse:maxpoints`, `gse:maxrounds`, `gse:cooperative`, `gse:predictor` | Python |
+| Game of Sueca Engine | [Frederico Silva, Pedro Mateus, Guilherme LeitÃ£o](https://github.com/GuilhermeLeitao2002/Game-of-Sueca-Engine) (IST) | `gse:greedy`, `gse:maxpoints`, `gse:maxrounds`, `gse:cooperative`, `gse:predictor` | Python |
 | Relesu | [Miguel Neto](https://github.com/alxmra/relesu) | `relesu:heuristic` | Python |
 
 The setup script checks out a pinned revision of each external project. It stops if an existing checkout points to a different commit. Both PIMC agents require stable Rust. FreeSueca
@@ -184,7 +212,7 @@ Players must follow suit when possible. The strongest trump wins the trick. If n
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Card points | 11 | 10 | 4 | 3 | 2 | 0 | 0 | 0 | 0 | 0 |
 
-A hand contains 120 card points. Match scoring awards 4 points for 120 card points (*bandeira*), 2 for 91–119 (*capote*), 1 for 61–90, and 0 for a 60–60 draw.
+A hand contains 120 card points. Match scoring awards 4 points for 120 card points (*bandeira*), 2 for 91â€“119 (*capote*), 1 for 61â€“90, and 0 for a 60â€“60 draw.
 
 ## Tests
 
